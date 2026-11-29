@@ -15,4 +15,6 @@ BLOG_DB_PORT = config("BLOG_DB_PORT", default="5432")
 BLOG_GITHUB_URL = config(
     "BLOG_GITHUB_URL", default="https://github.com/abdilkakov/blog-api"
 )
-
+BLOG_REDIS_URL = config(
+    "BLOG_REDIS_URL", default="redis://localhost:6379/0"
+)

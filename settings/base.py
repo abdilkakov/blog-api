@@ -3,6 +3,12 @@ from django.urls import reverse_lazy
 
 from .conf import BLOG_ALLOWED_HOSTS, BLOG_GITHUB_URL, BLOG_SECRET_KEY
 
+from settings.api_constants import (
+ACCESS_TOKEN_LIFETIME,
+REFRESH_TOKEN_LIFETIME,
+)
+from  settings.conf import BLOG_REDIS_URL
+
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = BLOG_SECRET_KEY
@@ -205,3 +211,23 @@ UNFOLD = {
     ],
     "DASHBOARD_CALLBACK": "apps.blog.callbacks.dashboard_callback",
 }
+
+REST_FRAMEWORK = {
+    "DEFAULT_AUTHENTICATION_CLASSES": (
+        "rest_framework_simplejwt.authentication.JWTAuthentication",
+    ),
+    "DEFAULT_PERMISSION_CLASSES": (
+        "rest_framework.permissions.IsAuthenticated",
+    ),
+}
+SIMPLE_JWT = {
+    "ACCESS_TOKEN_LIFETIME": ACCESS_TOKEN_LIFETIME,
+    "REFRESH_TOKEN_LIFETIME": REFRESH_TOKEN_LIFETIME,
+}
+CACHES = {
+    "default": {
+        "BACKEND": "django.core.cache.backends.redis.RedisCache",
+        "LOCATION": BLOG_REDIS_URL,
+    },
+}
+CELERY_BROKER_URL = BLOG_REDIS_URL

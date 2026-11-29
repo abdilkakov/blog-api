@@ -25,13 +25,37 @@ Admin panel: `http://127.0.0.1:8000/admin/`
 
 ## API
 
-- `/api/categories/`
-- `/api/tags/`
-- `/api/posts/`
-- `/api/comments/`
-- `/api/token/` — obtain JWT tokens
-- `/api/token/refresh/` — refresh a JWT token
+| Method | URL |
+|---|---|
+| POST | /api/auths/v1/users/register |
+| POST | /api/auths/v1/users/login |
+| POST | /api/auths/v1/token/refresh |
+| GET | /api/auths/v1/users/me |
+| PATCH | /api/auths/v1/users/me |
+| GET | /api/blog/v1/categories |
+| GET | /api/blog/v1/tags |
+| GET | /api/blog/v1/posts |
+| POST | /api/blog/v1/posts |
+| GET | /api/blog/v1/posts/<id> |
+| PATCH | /api/blog/v1/posts/<id> |
+| DELETE | /api/blog/v1/posts/<id> |
+| GET | /api/blog/v1/posts/<id>/comments |
+| POST | /api/blog/v1/posts/<id>/comments |
 
+Login returns `X-Access-Token` and `X-Refresh-Token` headers. Send `Authorization: Bearer <access token>`. Refresh with `{"refresh": "..."}`.
+
+## Redis and Celery
+
+```bash
+docker run -d --name blog-redis -p 127.0.0.1:6379:6379 redis:7
+python manage.py migrate
+python manage.py seed
+python manage.py runserver
+# second terminal
+celery -A settings worker --loglevel=info
+```
+
+Set `BLOG_REDIS_URL=redis://localhost:6379/0` in `settings/.env`. Emails are printed to the worker console.
 ## Seeding
 
 The `seed` management command generates users, categories, tags, posts and comments with Faker.
