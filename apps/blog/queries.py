@@ -86,7 +86,7 @@ def users_with_email_domain(domain: str) -> QuerySet[User]:
 def posts_without_category() -> QuerySet[Post]:
     """Return posts without an assigned category"""
     return Post.objects.filter(category__isnull=True)
-to def categories_by_slugs(slugs: list[str]) -> QuerySet[Category]:
+def categories_by_slugs(slugs: list[str]) -> QuerySet[Category]:
     """Find categories whose slug belongs to the given list."""
     return Category.objects.filter(slug__in=slugs)
 
